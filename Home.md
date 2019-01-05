@@ -44,6 +44,37 @@ cd "$(nodenv root)"/plugins/node-build && git pull
 
 ## Troubleshooting
 
+### "mkdir: /Volumes/Macintosh: Not a directory"
+
+This can occur if you have [more than one disk drive][disks]
+and your home directory is physically mounted on a volume that might have a space in its name, such as "Macintosh HD":
+
+```
+$ df
+/dev/disk2    ...  /
+/dev/disk1s2  ...  /Volumes/Macintosh HD
+```
+
+The easiest solution is to avoid building a Node version to any path that has space characters in it.
+So instead of building into `~/.nodenv/versions/<version>`, which is the default for `nodenv install <version>`,
+instead you could install into `/opt/nodes/<version>` and symlink `/opt/nodes` as `~/.nodenv/versions` so nodenv continues to work as before:
+
+```sh
+sudo mkdir -p /opt/nodes
+sudo chown "${USER}:staff" /opt/nodes
+rm -rf ~/.nodenv/versions                 # This will DELETE your existing Node versions!
+ln -s /opt/nodes ~/.nodenv/versions
+```
+
+Now proceed as following:
+
+```
+ruby-build <version> /opt/nodes/<version>
+```
+
+[disks]: https://github.com/sstephenson/ruby-build/issues/748#issuecomment-95143238
+
+
 ### No space left on device
 
 Some distributions will mount a tmpfs partition with low disk space to `/tmp`, such as 250 MB. You can check this with:
