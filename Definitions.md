@@ -40,14 +40,13 @@ Pre-build steps:
 
 * **ldflags_dirs**: Ensures that directories listed in `LDFLAGS` exist.
   Necessary workaround for some Node versions.
-* **auto_tcltk**: Detects XQuartz on OS X or disables TK.
 * **autoconf**: Runs `autoconf`. Prerequisite for "standard" step when fetching
   Node versions from git/SVN.
+* **binary**: Defines precompiled binaries for given platforms.
 
 Build steps:
 
 * **standard**: `./configure` + `make`. This is the default.
-
 * **jxcore_v8**: selects v8 as jxcore's js engine.
 * **jxcore_spidermonkey**: selects spidermonkey as jxcore's js engine.
 * **jxcore_npm**: installs jxcore's custom npmjx instead of npm.
@@ -88,4 +87,18 @@ before_install_package() {
 }
 
 install_package ...
+```
+
+### Warnings
+
+Many definitions leverage the before/after hooks for emitting warnings.
+In particular, for warning about node versions that are End-Of-Life or
+are in LTS-Maintenance mode (only receiving security patches).
+
+Example:
+
+```sh
+before_install_package() {
+  build_package_warn_lts_maintenance "$1"
+}
 ```
