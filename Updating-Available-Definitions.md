@@ -17,3 +17,32 @@ node-build itself [looks in two locations](https://github.com/nodenv/node-build/
 The nodenv-install plugin for nodenv [adds additional locations](https://github.com/nodenv/node-build/blob/8c24f8490e2672b42442200eda2910e96bc76df0/bin/nodenv-install#L33-L35):
 
 1. all paths found in `$(nodenv root)/plugins/*/share/node-build`
+
+### The Process for official definitions
+
+1. A new version of node is released.
+    
+    - At this point, anyone may _manually_ download the node version directly from nodejs.org and either compile or unpack it under `$(nodenv root)/versions/`.
+    - Alternatively, users of the [node-build-update-defs](https://github.com/nodenv/node-build-update-defs) plugin may run the command to scrape the new node definition themselves.
+
+2. The nodenv scraper (via GitHub Actions) [generates a definition file](https://github.com/nodenv/node-build/blob/95a1b005137c1f59adf0b31301a0282c00ccbf2b/.github/workflows/scrape-definitions.yml) for the new version and opens a PR to node-build. (within 4hrs)
+
+    - At this point, users with node-build installed via git-clone may optionally switch their clone to this PR's branch in order to get the new definition file. (this is uncommon)
+
+3. The PR is reviewed and merged to master. (typically ~1 day)
+
+    - At this point, users who have node-build installed as a nodenv plugin via git-clone will have access to the new definition in master by doing a git-pull (or using the [nodenv-update](https://github.com/nodenv/nodenv-update) plugin).
+
+4. node-build itself is tagged for a new release, including all new definitions added since last release. (typically ~1 week)
+
+    - At this point, users who have node-build installed via npm may update to the latest release and get the new definitions. (this is uncommon)
+
+5. A PR is opened to Homebrew to bump the version of node-build in homebrew-core. (automatic as part of the node-build release)
+
+    - At this point, users who have node-build installed via Homebrew may checkout the node-build formula PR to upgrade to the latest node-build and get the new definitions. (this is _very_ uncommon)
+
+6. The Homebrew team merges the PR to update the node-build formula. (typically ~1-2 days)
+
+    - At this point, users who have node-build installed via Homebrew may run `brew upgrade node-build` to get the new definitions.
+
+As is clear from the process above, there are numerous steps in the process but also numerous alternatives to hasten the availability of new node releases. All in all, the two most common methods of node-build installation – git-clone and homebrew – have a typical lead time of about 1 day or 1-2 weeks, respectively.
