@@ -31,7 +31,7 @@ The nodenv-install plugin for nodenv [adds additional locations](https://github.
 
 3. The PR is reviewed and merged to master. (typically ~1 day)
 
-    - At this point, users who have node-build installed as a nodenv plugin via git-clone will have access to the new definition in master by doing a git-pull (or using the [nodenv-update](https://github.com/nodenv/nodenv-update) plugin).
+    - At this point, users who have node-build installed via git-clone will have access to the new definition in master by doing a git-pull (or using the [nodenv-update](https://github.com/nodenv/nodenv-update) plugin).
 
 4. node-build itself is tagged for a new release, including all new definitions added since last release. (typically ~1 week)
 
