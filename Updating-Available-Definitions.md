@@ -24,6 +24,7 @@ The nodenv-install plugin for nodenv [adds additional locations](https://github.
     
     - At this point, anyone may _manually_ download the node version directly from nodejs.org and either compile or unpack it under `$(nodenv root)/versions/`.
     - Alternatively, users of the [node-build-update-defs](https://github.com/nodenv/node-build-update-defs) plugin may run the command to scrape the new node definition themselves.
+    - Also of note: the node-build-update-defs plugin above works by creating the definition file and writing it to `$(nodenv root)/plugins/node-build-update-defs/share/node-build/`. This means _any_ plugin can leverage the definition path feature documented above; by generating (scraped?) definition files, or a team could have their own nodenv plugin (git repo) containing definitions shared amongst themselves.
 
 2. The nodenv scraper (via GitHub Actions) [generates a definition file](https://github.com/nodenv/node-build/blob/95a1b005137c1f59adf0b31301a0282c00ccbf2b/.github/workflows/scrape-definitions.yml) for the new version and opens a PR to node-build. (within 4hrs)
 
