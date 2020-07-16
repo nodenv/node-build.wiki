@@ -14,6 +14,6 @@ node-build itself [looks in two locations](https://github.com/nodenv/node-build/
 
     (When installed via Homebrew, this is `$(brew --prefix node-build)/share/node-build/`.)
 
-nodenv-install plugin for nodenv [adds additional locations](https://github.com/nodenv/node-build/blob/8c24f8490e2672b42442200eda2910e96bc76df0/bin/nodenv-install#L33-L35):
+The nodenv-install plugin for nodenv [adds additional locations](https://github.com/nodenv/node-build/blob/8c24f8490e2672b42442200eda2910e96bc76df0/bin/nodenv-install#L33-L35):
 
 1. all paths found in `$(nodenv root)/plugins/*/share/node-build`
