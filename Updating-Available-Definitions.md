@@ -18,7 +18,7 @@ The nodenv-install plugin for nodenv [adds additional locations](https://github.
 
 1. all paths found in `$(nodenv root)/plugins/*/share/node-build`
 
-### The Process for official definitions
+### The process for official definitions
 
 1. A new version of node is released.
     
